@@ -1,11 +1,17 @@
 🗓️ TUẦN 1: Python + Data Structures (Foundation)
 
 Day 1–2: Python cơ bản
-biến, kiểu dữ liệu
-if/else, loop
-function
-👉 Bài tập: in ra số chẵn từ 1–100
-
+<pre>
+in ra số chẵn từ 1–100
+Viết một hàm nhận vào một con số (điểm)
+- Dùng if/elif/else để trả về xếp loại (Giỏi, Khá, Trung bình, Yếu)
+- diem < 0 or diem > 10: "Điểm không hợp lệ!"
+- diem >= 8.0: "Giỏi"
+- diem >= 6.5: "Khá"
+- diem >= 5.0: "Trung bình"
+- diem < 5.0: "Yếu"
+in ra bảng cửu chương từ 2 đến 9
+</pre>
 Day 3–4: List & Dict (quan trọng nhất)
 list: append, pop, slicing
 dict: key-value, get()
