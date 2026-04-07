@@ -1,4 +1,5 @@
 🗓️ TUẦN 1: Python + Data Structures (Foundation)
+
 Day 1–2: Python cơ bản
 biến, kiểu dữ liệu
 if/else, loop
