@@ -9,7 +9,7 @@ Set {}
 - Không thứ tự, không trùng lặp.
 </pre>
 
-# Kỹ thuật List Comprehension
+# List Comprehension
 <pre>
 file_names = ['data_2023.csv', 'report.pdf', 'users_backup.csv', 'readme.txt']
 
