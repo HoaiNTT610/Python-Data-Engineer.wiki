@@ -9,7 +9,7 @@ Set {}
 - Không thứ tự, không trùng lặp.
 </pre>
 
-Kỹ thuật List Comprehension
+# Kỹ thuật List Comprehension
 <pre>
 file_names = ['data_2023.csv', 'report.pdf', 'users_backup.csv', 'readme.txt']
 
@@ -22,3 +22,5 @@ for f in file_names:
 # Cách dùng List Comprehension (Fast & Clean)
 csv_files = [f for f in file_names if f.endswith('.csv')]
 </pre>
+
+# Generator Expression
