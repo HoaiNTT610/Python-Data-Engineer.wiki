@@ -12,6 +12,11 @@ B2: Viết một hàm nhận vào một con số (điểm)
 - diem >= 5.0: "Trung bình"
 - diem < 5.0: "Yếu"
 B3: in ra bảng cửu chương từ 2 đến 9
+for i in range(2, 10): # In từ bảng 2 đến 9
+    print(f"--- Bảng cửu chương {i} ---")
+    for j in range(1, 11): # Nhân từ 1 đến 10
+        print(f"{i} x {j:2} = {i*j:2}") # :2 giúp căn lề thẳng hàng các con số
+    print() # Thêm dòng trống cho dễ nhìn
 B4: Viết một hàm kiem_tra_so_nguyen_to(n)
 - trả về True nếu là số nguyên tố
 - False nếu không phải là số nguyên tố
