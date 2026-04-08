@@ -31,6 +31,12 @@ dict: key-value, get()
 
 B1: data = [{"id": 1}, {"id": 2}]
 => lấy list id -> [1,2]
+data = [
+    {"id": 1, "name": "An", "role": "DE"},
+    {"id": 2, "name": "Bình", "role": "DA"}
+]
+Lấy được tên "Bình" từ biến data trên
+thêm một người mới là {"id": 3, "name": "Chi", "role": "DS"} vào danh sách này
 
 B2: Tạo một danh sách trống.
 Viết một chương trình cho phép người dùng:
