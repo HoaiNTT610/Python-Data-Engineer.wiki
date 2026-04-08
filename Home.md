@@ -24,7 +24,7 @@ Người dùng nhập số đoán.
 - Nếu số đoán cao hơn -> In "Quá cao".
 - Nếu đúng -> In "Chúc mừng!" và kết thúc.
 </pre>
-Day 3–4: List & Dict (quan trọng nhất)
+
 <pre>
 list: append, pop, slicing
 dict: key-value, get()
