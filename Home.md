@@ -2,22 +2,47 @@
 
 Day 1–2: Python cơ bản
 <pre>
-in ra số chẵn từ 1–100
-Viết một hàm nhận vào một con số (điểm)
+B1:
+- in ra số chẵn từ 1–100
+B2: Viết một hàm nhận vào một con số (điểm)
 - Dùng if/elif/else để trả về xếp loại (Giỏi, Khá, Trung bình, Yếu)
 - diem < 0 or diem > 10: "Điểm không hợp lệ!"
 - diem >= 8.0: "Giỏi"
 - diem >= 6.5: "Khá"
 - diem >= 5.0: "Trung bình"
 - diem < 5.0: "Yếu"
-in ra bảng cửu chương từ 2 đến 9
+B3: in ra bảng cửu chương từ 2 đến 9
+B4: Viết một hàm kiem_tra_so_nguyen_to(n)
+- trả về True nếu là số nguyên tố
+- False nếu không phải là số nguyên tố
+Sau đó dùng vòng lặp in ra các số nguyên tố từ 1 đến 50.
+Kiến thức mới: Lệnh break (thoát vòng lặp sớm khi đã tìm thấy ước số)
+B5: Bài tập này rất vui và giúp bạn hiểu cách kết hợp while loop và if/else.
+Yêu cầu: Máy tính tự chọn một số ngẫu nhiên từ 1-100.
+Người dùng nhập số đoán.
+- Nếu số đoán thấp hơn -> In "Quá thấp".
+- Nếu số đoán cao hơn -> In "Quá cao".
+- Nếu đúng -> In "Chúc mừng!" và kết thúc.
+Kiến thức mới: Thư viện import random, vòng lặp while.
 </pre>
 Day 3–4: List & Dict (quan trọng nhất)
+<pre>
 list: append, pop, slicing
 dict: key-value, get()
 
-data = [{"id": 1}, {"id": 2}]
-👉 Bài tập: lấy list id -> [1,2]
+B1: data = [{"id": 1}, {"id": 2}]
+=> lấy list id -> [1,2]
+B2: Tạo một danh sách trống.
+Viết một chương trình cho phép người dùng:
+- Thêm món đồ mới vào danh sách.
+- Xóa một món đồ.
+- In toàn bộ danh sách ra màn hình.
+B3: Viết một hàm nhận vào một danh sách các số thực (ví dụ: [4.5, 8, 2.3, 10, 7])
+- trả về số lớn nhất trong danh sách đó (không dùng hàm max() có sẵn của Python để luyện tư duy
+B4: Yêu cầu: Nhập vào một câu bất kỳ (ví dụ: "Hello Python").
+- In ngược lại câu đó ("nohtyP olleH").
+- Đếm xem trong câu có bao nhiêu chữ cái 'a'.
+</pre>
 
 Day 5: Set + Tuple
 set: remove duplicate
