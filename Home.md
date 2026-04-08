@@ -31,16 +31,31 @@ dict: key-value, get()
 
 B1: data = [{"id": 1}, {"id": 2}]
 => lấy list id -> [1,2]
+
 B2: Tạo một danh sách trống.
 Viết một chương trình cho phép người dùng:
 - Thêm món đồ mới vào danh sách.
 - Xóa một món đồ.
 - In toàn bộ danh sách ra màn hình.
+
 B3: Viết một hàm nhận vào một danh sách các số thực (ví dụ: [4.5, 8, 2.3, 10, 7])
 - trả về số lớn nhất trong danh sách đó (không dùng hàm max() có sẵn của Python để luyện tư duy
+
 B4: Yêu cầu: Nhập vào một câu bất kỳ (ví dụ: "Hello Python").
 - In ngược lại câu đó ("nohtyP olleH").
 - Đếm xem trong câu có bao nhiêu chữ cái 'a'.
+
+B5: Thống kê tần suất (Sử dụng Dictionary)
+Yêu cầu:
+Cho một danh sách tên: names = ["An", "Bình", "An", "Dương", "Bình", "An"].
+Tạo một dictionary để đếm số lần xuất hiện của mỗi tên.
+=> Kết quả mong muốn: {"An": 3, "Bình": 2, "Dương": 1}.
+
+B6: Lọc dữ liệu (Data Cleaning cơ bản)
+Yêu cầu:
+Cho danh sách điểm số: scores = [85, 42, 78, 30, 95, 50, 60].
+1. Lọc ra những điểm >= 50 và lưu vào danh sách pass_scores.
+2. Tính điểm trung bình của danh sách pass_scores đó.
 </pre>
 
 Day 5: Set + Tuple
