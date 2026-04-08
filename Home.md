@@ -22,6 +22,14 @@ B4: Viết một hàm kiem_tra_so_nguyen_to(n)
 - False nếu không phải là số nguyên tố
 Sau đó dùng vòng lặp in ra các số nguyên tố từ 1 đến 50.
 Kiến thức mới: Lệnh break (thoát vòng lặp sớm khi đã tìm thấy ước số)
+def kiem_tra_so_nguyen_to(n):
+    if n < 2: return False
+    for j in range(2, n):
+        if n % j == 0:
+            return False
+    else: 
+        # Khối else này chỉ chạy khi vòng lặp for hoàn thành mà không bị ngắt bởi break/return
+        return True
 B5: Bài tập này rất vui và giúp bạn hiểu cách kết hợp while loop và if/else.
 Yêu cầu: Máy tính tự chọn một số ngẫu nhiên từ 1-100.
 Người dùng nhập số đoán.
