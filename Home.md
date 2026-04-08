@@ -1,5 +1,3 @@
-🗓️ TUẦN 1: Python + Data Structures (Foundation)
-
 Day 1–2: Python cơ bản
 <pre>
 B1:
@@ -71,7 +69,7 @@ Counter
 logs = ["error", "info", "error"]
 👉 Bài tập: đếm số lần xuất hiện
 
-🗓️ TUẦN 2: Xử lý dữ liệu thực tế
+
 Day 8–9: File handling
 đọc/ghi file:
 .txt
@@ -100,7 +98,7 @@ lọc dữ liệu
 group by
 xuất file mới
 
-🗓️ TUẦN 3: Performance + ETL
+
 Day 15–16: Big-O + tối ưu
 list vs set vs dict
 tránh loop lồng nhau
@@ -127,7 +125,7 @@ Day 21: Mini Project 2 🚀
 transform
 lưu CSV
 
-🗓️ TUẦN 4: Gần với thực tế công việc
+
 Day 22–23: SQL + Python
 connect DB
 insert/select
