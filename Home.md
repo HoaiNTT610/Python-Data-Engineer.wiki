@@ -2,6 +2,7 @@ Day 1–2: Python cơ bản
 <pre>
 B1:
 - in ra số chẵn từ 1–100
+
 B2: Viết một hàm nhận vào một con số (điểm)
 - Dùng if/elif/else để trả về xếp loại (Giỏi, Khá, Trung bình, Yếu)
 - diem < 0 or diem > 10: "Điểm không hợp lệ!"
@@ -9,32 +10,20 @@ B2: Viết một hàm nhận vào một con số (điểm)
 - diem >= 6.5: "Khá"
 - diem >= 5.0: "Trung bình"
 - diem < 5.0: "Yếu"
+
 B3: in ra bảng cửu chương từ 2 đến 9
-for i in range(2, 10): # In từ bảng 2 đến 9
-    print(f"--- Bảng cửu chương {i} ---")
-    for j in range(1, 11): # Nhân từ 1 đến 10
-        print(f"{i} x {j:2} = {i*j:2}") # :2 giúp căn lề thẳng hàng các con số
-    print() # Thêm dòng trống cho dễ nhìn
+
 B4: Viết một hàm kiem_tra_so_nguyen_to(n)
 - trả về True nếu là số nguyên tố
 - False nếu không phải là số nguyên tố
 Sau đó dùng vòng lặp in ra các số nguyên tố từ 1 đến 50.
-Kiến thức mới: Lệnh break (thoát vòng lặp sớm khi đã tìm thấy ước số)
-def kiem_tra_so_nguyen_to(n):
-    if n < 2: return False
-    for j in range(2, n):
-        if n % j == 0:
-            return False
-    else: 
-        # Khối else này chỉ chạy khi vòng lặp for hoàn thành mà không bị ngắt bởi break/return
-        return True
-B5: Bài tập này rất vui và giúp bạn hiểu cách kết hợp while loop và if/else.
+
+B5: 
 Yêu cầu: Máy tính tự chọn một số ngẫu nhiên từ 1-100.
 Người dùng nhập số đoán.
 - Nếu số đoán thấp hơn -> In "Quá thấp".
 - Nếu số đoán cao hơn -> In "Quá cao".
 - Nếu đúng -> In "Chúc mừng!" và kết thúc.
-Kiến thức mới: Thư viện import random, vòng lặp while.
 </pre>
 Day 3–4: List & Dict (quan trọng nhất)
 <pre>
