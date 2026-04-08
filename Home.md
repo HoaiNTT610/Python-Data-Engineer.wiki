@@ -1,4 +1,3 @@
-Day 1–2: Python cơ bản
 <pre>
 B1:
 - in ra số chẵn từ 1–100
