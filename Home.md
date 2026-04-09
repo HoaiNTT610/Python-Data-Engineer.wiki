@@ -62,6 +62,9 @@ Yêu cầu:
 Cho danh sách điểm số: scores = [85, 42, 78, 30, 95, 50, 60].
 1. Lọc ra những điểm >= 50 và lưu vào danh sách pass_scores.
 2. Tính điểm trung bình của danh sách pass_scores đó.
+3. Tạo một danh sách mới chứa các Dictionary có dạng:
+{"score": 85, "status": "Pass"} nếu điểm >= 50,
+và {"score": 42, "status": "Fail"} nếu điểm < 50.
 </pre>
 
 Day 5: Set + Tuple
