@@ -27,7 +27,12 @@ Người dùng nhập số đoán.
 
 <pre>
 list: append, pop, slicing
+- append() — Thêm vào cuối
+- pop() — Lấy ra và xóa
+- slicing — Cắt lát danh sách
 dict: key-value, get()
+- Dùng dict["key"] >  gây lỗi KeyError nếu key không tồn tại
+=> get() sẽ trả về None hoặc một giá trị mặc định.
 
 B1: data = [{"id": 1}, {"id": 2}]
 => lấy list id -> [1,2]
