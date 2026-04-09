@@ -72,12 +72,31 @@ Cho danh sách điểm số: scores = [85, 42, 78, 30, 95, 50, 60].
 và {"score": 42, "status": "Fail"} nếu điểm < 50.
 </pre>
 
-Day 5: Set + Tuple
-set: remove duplicate
-tuple: immutable
+<pre>
+Set + Tuple
+Set: Không thứ tự, không chứa phần tử trùng lặp (duy nhất).
+Tuple: Có thứ tự, immutable (không thể thay đổi sau khi tạo).
 
-data = [1,1,2,3]
-👉 Bài tập: [1,2,3]
+B1: Cho một danh sách ID khách hàng bị trùng lặp. Hãy viết code để:
+Loại bỏ các ID trùng lặp.
+In ra danh sách các ID duy nhất đã được sắp xếp tăng dần.
+
+B2: Bản ghi chứa thông tin tọa độ của một trạm cảm biến: location = (10.7626, 106.6602).
+Yêu cầu:
+Thử thay đổi giá trị đầu tiên của location thành 11.0.
+=> Quan sát lỗi Python trả về.
+Nếu muốn cập nhật tọa độ mới, hãy tạo một Tuple mới từ Tuple cũ nhưng với giá trị đã thay đổi.
+Câu hỏi:
+- Tại sao trong kỹ thuật dữ liệu, các bản ghi gốc thường được lưu dưới dạng Tuple thay vì List?
+
+B3: Dữ liệu log từ hai máy chủ (Server A và Server B) chứa ID của các User đã truy cập trong ngày.
+server_a = {1, 2, 3, 4, 5}
+server_b = {4, 5, 6, 7, 8}
+Yêu cầu: Sử dụng các phương thức của Set để tìm:
+- Danh sách các User truy cập vào cả hai server.
+- Danh sách các User chỉ truy cập vào Server A mà không vào Server B.
+- Tổng hợp tất cả User duy nhất từ cả hai server.
+</pre>
 
 Day 6–7: collections
 defaultdict
