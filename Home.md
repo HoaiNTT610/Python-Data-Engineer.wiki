@@ -98,31 +98,13 @@ Yêu cầu: Sử dụng các phương thức của Set để tìm:
 - Tổng hợp tất cả User duy nhất từ cả hai server.
 </pre>
 
-Day 6–7: collections
-defaultdict
-Counter
-
-logs = ["error", "info", "error"]
-👉 Bài tập: đếm số lần xuất hiện
-
-
-Day 8–9: File handling
-đọc/ghi file:
-.txt
-.csv
-.json
-
-👉 Bài tập: đọc file log và filter "ERROR"
-
-Day 10–11: Pandas cơ bản
-DataFrame
-filter
-groupby
-df[df["age"] > 20]
-Day 12–13: Data transformation
-map
-apply
-clean data
+<pre>
+Tải một tập dữ liệu bất kỳ (ví dụ: danh sách bán hàng hoặc thông tin khách hàng).
+Xóa các hàng có tên khách hàng bị trống, đổi cột ngày tháng về đúng định dạng.
+Tạo một cột mới đặt tên là segment (phân khúc):
+- Nếu spending > 1000 thì là "VIP", ngược lại là "Normal".
+Dùng groupby để tính tổng doanh thu (spending) theo từng segment.
+</pre>
 
 👉 Bài tập: chuẩn hóa dữ liệu (lowercase, remove null)
 
