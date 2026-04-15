@@ -1,1 +1,8 @@
-Home
+<pre>
+# Đây là comment một dòng
+
+"""
+Đây là comment
+nhiều dòng
+"""
+</pre>
