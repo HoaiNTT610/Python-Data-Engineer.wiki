@@ -1,3 +1,4 @@
+# Comment Code
 <pre>
 # Đây là comment một dòng
 
