@@ -9,6 +9,3 @@ nhiều dòng
 </pre>
 
 
-<pre>
-tư duy về Numpy, Pandas và PySpark
-</pre>
