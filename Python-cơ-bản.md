@@ -162,7 +162,7 @@ df.to_parquet('output.parquet', compression='snappy')
 df = pd.json_normalize(nested_json, sep='_')
 </pre>
 
-## List/dict comprehension, generator
+# List/dict comprehension, generator
 
 **List comprehension**
 <pre>
