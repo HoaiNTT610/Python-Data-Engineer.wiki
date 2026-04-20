@@ -414,3 +414,364 @@ for batch in batch_processor(all_data, batch_size=10000):
     # Mỗi lần chỉ có 10k records trong RAM
     insert_to_database(batch)
 </pre>
+
+# Hàm lambda, map, filter, reduce
+
+## Lambda
+<pre>
+Hàm "dùng một lần" không cần đặt tên
+# CÁCH CŨ: Phải định nghĩa hàm riêng (rườm rà)
+def double(x):
+    return x * 2
+
+result = list(map(double, [1, 2, 3, 4]))
+
+# CÁCH MỚI: Lambda ngay tại chỗ (gọn)
+result = list(map(lambda x: x * 2, [1, 2, 3, 4]))
+print(result)  # [2, 4, 6, 8]
+</pre>
+
+<pre>
+Cú pháp cơ bản
+# Cấu trúc: lambda arguments: expression
+
+# Ví dụ 1: Lambda 1 tham số
+square = lambda x: x ** 2
+print(square(5))  # 25
+
+# Ví dụ 2: Lambda nhiều tham số
+add = lambda a, b: a + b
+print(add(3, 5))  # 8
+
+# Ví dụ 3: Lambda với điều kiện (if-else)
+max_num = lambda a, b: a if a > b else b
+print(max_num(10, 20))  # 20
+
+# Ví dụ 4: Lambda không tham số
+hello = lambda: "Hello World"
+print(hello())  # Hello World
+</pre>
+
+<pre>
+Ví dụ:
+# 1. Sắp xếp dict theo value (cực kỳ phổ biến)
+products = [
+    {'name': 'laptop', 'price': 1000},
+    {'name': 'mouse', 'price': 25},
+    {'name': 'keyboard', 'price': 75},
+    {'name': 'monitor', 'price': 300}
+]
+
+# Sắp xếp theo giá tăng dần
+sorted_products = sorted(products, key=lambda x: x['price'])
+print(sorted_products)
+# [
+#   {'name': 'mouse', 'price': 25},
+#   {'name': 'keyboard', 'price': 75},
+#   {'name': 'monitor', 'price': 300},
+#   {'name': 'laptop', 'price': 1000}
+# ]
+
+# Sắp xếp theo tên sản phẩm
+sorted_by_name = sorted(products, key=lambda x: x['name'])
+print([p['name'] for p in sorted_by_name])  # ['keyboard', 'laptop', 'monitor', 'mouse']
+
+# 2. Xử lý nested data
+users = [
+    {'name': 'Alice', 'address': {'city': 'Hanoi', 'district': 'Hoan Kiem'}},
+    {'name': 'Bob', 'address': {'city': 'HCMC', 'district': 'District 1'}},
+    {'name': 'Charlie', 'address': {'city': 'Hanoi', 'district': 'Ba Dinh'}}
+]
+
+# Lọc user ở Hà Nội
+hanoi_users = filter(lambda x: x['address']['city'] == 'Hanoi', users)
+print(list(hanoi_users))  # Alice và Charlie
+
+# 3. Format dữ liệu từ API
+api_data = [
+    {'user_id': 1, 'full_name': 'NGUYEN VAN A', 'amount': '100.5'},
+    {'user_id': 2, 'full_name': 'TRAN THI B', 'amount': '200.75'},
+]
+
+# Chuẩn hóa dữ liệu
+cleaned = list(map(
+    lambda x: {
+        'user_id': x['user_id'],
+        'name': x['full_name'].title(),  # In hoa chữ cái đầu
+        'amount': float(x['amount'])      # Chuyển sang số
+    },
+    api_data
+))
+print(cleaned)
+</pre>
+
+## Map
+<pre>
+Biến đổi toàn bộ dữ liệu
+
+# map(function, iterable) -> trả về iterator
+
+# VÍ DỤ 1: Chuyển đổi kiểu dữ liệu
+str_numbers = ['1', '2', '3', '4', '5']
+int_numbers = list(map(int, str_numbers))
+print(int_numbers)  # [1, 2, 3, 4, 5]
+
+# VÍ DỤ 2: Áp dụng phép tính
+numbers = [1, 2, 3, 4, 5]
+doubled = list(map(lambda x: x * 2, numbers))
+print(doubled)  # [2, 4, 6, 8, 10]
+
+# VÍ DỤ 3: Map với nhiều iterable
+a = [1, 2, 3]
+b = [10, 20, 30]
+sums = list(map(lambda x, y: x + y, a, b))
+print(sums)  # [11, 22, 33]
+
+# VÍ DỤ 4: Map với hàm có sẵn
+names = ['  alice  ', '  bob  ', '  charlie  ']
+cleaned = list(map(str.strip, names))
+print(cleaned)  # ['alice', 'bob', 'charlie']
+</pre>
+
+<pre>
+Ví dụ thực tế
+# 1. Xử lý cột trong CSV (đọc file)
+import csv
+
+with open('sales.csv', 'r') as f:
+    reader = csv.DictReader(f)
+    # Chuyển amount từ string sang float
+    sales = list(map(lambda row: {**row, 'amount': float(row['amount'])}, reader))
+
+# 2. Chuẩn hóa dữ liệu từ database
+db_records = [
+    (1, 'Alice', '2024-01-15', '100.5'),
+    (2, 'Bob', '2024-01-16', '200.75'),
+    (3, 'Charlie', '2024-01-17', '150.25')
+]
+
+# Transform thành list of dicts
+transformed = list(map(
+    lambda r: {'id': r[0], 'name': r[1], 'date': r[2], 'amount': float(r[3])},
+    db_records
+))
+print(transformed)
+
+# 3. Xử lý batch data (kết hợp với chunk)
+def process_batch(batch):
+    # Giả sử batch là list các dict
+    return list(map(lambda x: {**x, 'processed': True, 'timestamp': datetime.now()}, batch))
+
+# 4. Tính toán trên nhiều cột cùng lúc
+prices = [100, 200, 300]
+quantities = [2, 3, 1]
+tax_rate = 0.1
+
+# Tính tổng tiền sau thuế cho từng sản phẩm
+totals = list(map(lambda p, q: p * q * (1 + tax_rate), prices, quantities))
+print(totals)  # [220.0, 660.0, 330.0]
+
+# 5. Map với dictionary (cập nhật giá trị)
+users = [
+    {'id': 1, 'name': 'Alice', 'age': 30},
+    {'id': 2, 'name': 'Bob', 'age': 25},
+    {'id': 3, 'name': 'Charlie', 'age': 35}
+]
+
+# Tăng tuổi lên 1 cho tất cả
+updated_users = list(map(lambda u: {**u, 'age': u['age'] + 1}, users))
+print(updated_users)
+</pre>
+
+## Filter
+<pre>
+Cú pháp:
+# filter(function, iterable) -> trả về iterator với phần tử function trả về True
+
+# VÍ DỤ 1: Lọc số chẵn
+numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+evens = list(filter(lambda x: x % 2 == 0, numbers))
+print(evens)  # [2, 4, 6, 8, 10]
+
+# VÍ DỤ 2: Lọc bỏ giá trị falsy (None, 0, '', False)
+data = [0, 1, '', 'hello', None, True, False, 100]
+clean_data = list(filter(None, data))  # None là hàm loại bỏ falsy
+print(clean_data)  # [1, 'hello', True, 100]
+
+# VÍ DỤ 3: Lọc chuỗi có độ dài > 3
+words = ['cat', 'dog', 'elephant', 'bird', 'fox']
+long_words = list(filter(lambda w: len(w) > 3, words))
+print(long_words)  # ['elephant', 'bird']
+</pre>
+
+<pre>
+Ví dụ thực tế
+# 1. Lọc giao dịch bất thường
+transactions = [
+    {'id': 1, 'amount': 100, 'status': 'completed'},
+    {'id': 2, 'amount': 5000, 'status': 'completed'},
+    {'id': 3, 'amount': 50, 'status': 'pending'},
+    {'id': 4, 'amount': 10000, 'status': 'completed'},
+    {'id': 5, 'amount': 200, 'status': 'failed'}
+]
+
+# Lọc giao dịch thành công và > 1000
+large_completed = list(filter(
+    lambda t: t['status'] == 'completed' and t['amount'] > 1000,
+    transactions
+))
+print(large_completed)  # id 2 và 4
+
+# 2. Lọc dữ liệu theo nhiều điều kiện
+logs = [
+    {'level': 'ERROR', 'message': 'Database connection failed', 'timestamp': '2024-01-15 10:00:00'},
+    {'level': 'INFO', 'message': 'User logged in', 'timestamp': '2024-01-15 10:05:00'},
+    {'level': 'ERROR', 'message': 'API timeout', 'timestamp': '2024-01-15 10:10:00'},
+    {'level': 'WARNING', 'message': 'High memory usage', 'timestamp': '2024-01-15 10:15:00'},
+]
+
+# Lọc các log ERROR có chứa 'timeout'
+critical_errors = list(filter(
+    lambda log: log['level'] == 'ERROR' and 'timeout' in log['message'].lower(),
+    logs
+))
+print(critical_errors)
+
+# 3. Lọc dữ liệu từ file CSV lớn (dùng generator)
+import csv
+
+def filter_csv(file_path, condition_func):
+    """Đọc CSV và lọc theo điều kiện (dùng generator)"""
+    with open(file_path, 'r') as f:
+        reader = csv.DictReader(f)
+        for row in reader:
+            if condition_func(row):
+                yield row
+
+# Chỉ lấy giao dịch > 1000
+high_value_transactions = filter_csv('sales.csv', lambda r: float(r['amount']) > 1000)
+
+# Duyệt kết quả (không load hết vào RAM)
+for trans in high_value_transactions:
+    print(trans)
+
+# 4. Lọc và transform cùng lúc (kết hợp map + filter)
+users = [
+    {'name': 'Alice', 'age': 17},
+    {'name': 'Bob', 'age': 25},
+    {'name': 'Charlie', 'age': 16},
+    {'name': 'David', 'age': 30}
+]
+
+# Lấy tên của user >= 18 tuổi
+adult_names = list(map(
+    lambda u: u['name'],
+    filter(lambda u: u['age'] >= 18, users)
+))
+print(adult_names)  # ['Bob', 'David']
+
+# 5. Xóa duplicate bằng filter (cách thông minh)
+def unique_preserve_order(items):
+    seen = set()
+    return list(filter(lambda x: x not in seen and not seen.add(x), items))
+
+# Giữ thứ tự, xóa duplicate
+data = [1, 2, 2, 3, 1, 4, 5, 3]
+unique = unique_preserve_order(data)
+print(unique)  # [1, 2, 3, 4, 5]
+</pre>
+
+## Reduce - Gộp dữ liệu
+<pre>
+Cú pháp và cách dùng
+from functools import reduce
+
+# reduce(function, iterable[, initializer])
+# function nhận 2 tham số, trả về 1 giá trị
+
+# VÍ DỤ 1: Tính tổng
+numbers = [1, 2, 3, 4, 5]
+total = reduce(lambda a, b: a + b, numbers)
+print(total)  # 15
+# Giải thích: ((1+2)=3, 3+3=6, 6+4=10, 10+5=15)
+
+# VÍ DỤ 2: Tính tích
+product = reduce(lambda a, b: a * b, numbers)
+print(product)  # 120
+
+# VÍ DỤ 3: Với initial value
+total = reduce(lambda a, b: a + b, numbers, 10)  # Bắt đầu từ 10
+print(total)  # 25 (10 + 15)
+
+# VÍ DỤ 4: Tìm số lớn nhất
+max_num = reduce(lambda a, b: a if a > b else b, numbers)
+print(max_num)  # 5
+</pre>
+
+<pre>
+Ví dụ thực tế
+from functools import reduce
+
+# 1. Tính tổng doanh thu từ list giao dịch
+transactions = [100, 250, 75, 300, 150]
+total_revenue = reduce(lambda total, amt: total + amt, transactions)
+print(f"Total: ${total_revenue}")  # Total: $875
+
+# 2. Gộp các dictionary (merge)
+dicts = [
+    {'a': 1, 'b': 2},
+    {'b': 3, 'c': 4},
+    {'d': 5}
+]
+
+merged = reduce(lambda acc, d: {**acc, **d}, dicts)
+print(merged)  # {'a': 1, 'b': 3, 'c': 4, 'd': 5}
+
+# 3. Group by và aggregate (quan trọng!)
+sales = [
+    {'product': 'A', 'amount': 100},
+    {'product': 'B', 'amount': 150},
+    {'product': 'A', 'amount': 200},
+    {'product': 'C', 'amount': 50},
+    {'product': 'B', 'amount': 75}
+]
+
+# Tính tổng doanh thu theo sản phẩm
+def aggregate_by_product(acc, sale):
+    product = sale['product']
+    acc[product] = acc.get(product, 0) + sale['amount']
+    return acc
+
+revenue_by_product = reduce(aggregate_by_product, sales, {})
+print(revenue_by_product)  # {'A': 300, 'B': 225, 'C': 50}
+
+# 4. Tính các thống kê cùng lúc (min, max, sum, count)
+numbers = [10, 20, 30, 40, 50]
+
+stats = reduce(
+    lambda acc, x: {
+        'sum': acc['sum'] + x,
+        'count': acc['count'] + 1,
+        'min': min(acc['min'], x),
+        'max': max(acc['max'], x)
+    },
+    numbers,
+    {'sum': 0, 'count': 0, 'min': float('inf'), 'max': float('-inf')}
+)
+print(stats)  # {'sum': 150, 'count': 5, 'min': 10, 'max': 50}
+
+# 5. Xây dựng lookup table từ list
+users = [
+    {'id': 1, 'name': 'Alice', 'age': 30},
+    {'id': 2, 'name': 'Bob', 'age': 25},
+    {'id': 3, 'name': 'Charlie', 'age': 35}
+]
+
+user_map = reduce(lambda acc, u: {**acc, u['id']: u}, users, {})
+print(user_map[2])  # {'id': 2, 'name': 'Bob', 'age': 25}
+
+# 6. Tính tổng có điều kiện (chỉ tính số dương)
+numbers = [10, -5, 20, -15, 30, -25]
+sum_positive = reduce(lambda acc, x: acc + (x if x > 0 else 0), numbers, 0)
+print(sum_positive)  # 60
+</pre>
