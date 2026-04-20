@@ -804,3 +804,27 @@ finally:
     # Luôn chạy, dù có lỗi hay không (cleanup)
     print("This always runs")
 </pre>
+
+<pre>
+Ví dụ cơ bản:
+# Ví dụ 1: Xử lý lỗi chia cho 0
+def safe_divide(a, b):
+    try:
+        result = a / b
+    except ZeroDivisionError:
+        print("Error: Cannot divide by zero!")
+        return None
+    except TypeError:
+        print("Error: Please provide numbers only!")
+        return None
+    else:
+        print(f"Result: {result}")
+        return result
+    finally:
+        print("Division operation completed")
+
+# Test
+safe_divide(10, 2)    # Result: 5.0, Division operation completed
+safe_divide(10, 0)    # Error: Cannot divide by zero!
+safe_divide(10, 'a')  # Error: Please provide numbers only!
+</pre>
