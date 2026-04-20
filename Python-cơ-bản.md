@@ -775,3 +775,32 @@ numbers = [10, -5, 20, -15, 30, -25]
 sum_positive = reduce(lambda acc, x: acc + (x if x > 0 else 0), numbers, 0)
 print(sum_positive)  # 60
 </pre>
+
+# try/except
+<pre>
+Cấu trúc đầy đủ
+
+try:
+    # Code có thể gây lỗi
+    risky_operation()
+    
+except ValueError as e:
+    # Xử lý lỗi cụ thể (value error)
+    print(f"Value error: {e}")
+    
+except (TypeError, KeyError) as e:
+    # Xử lý nhiều loại lỗi cùng lúc
+    print(f"Type or Key error: {e}")
+    
+except Exception as e:
+    # Xử lý tất cả các lỗi khác (catch-all)
+    print(f"Unexpected error: {e}")
+    
+else:
+    # Chạy khi không có lỗi (optional)
+    print("Success! No error occurred")
+    
+finally:
+    # Luôn chạy, dù có lỗi hay không (cleanup)
+    print("This always runs")
+</pre>
