@@ -33,6 +33,17 @@ data_engineering_project/
 </pre>
 
 <pre>
+Tạo file cho src:
+type nul > src\__init__.py
+Tạo file cho tests:
+type nul > tests\__init__.py
+
+ý nghĩa: 
+- Có __init__.py: Thư mục = Package
+- Không có __init__.py: Thư mục = Folder thường
+</pre>
+
+<pre>
 1.4 Cài thư viện
 pip install pandas sqlalchemy psycopg2-binary python-dotenv pytest
 pip freeze > requirements.txt
