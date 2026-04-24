@@ -314,11 +314,19 @@ docker run --network host data_engineer_etl
 <pre>
 # 🔴 Project HIỆN TẠI (đơn giản)
 data_engineering_project/
-├── extract.py      # Đọc CSV
-├── transform.py    # Clean với Pandas
-├── load.py         # Insert vào Postgres
-├── main.py         # Chạy từ A->Z
-└── dags/           # Airflow DAG đơn giản
+├── data/
+│   ├── raw/               # dữ liệu thô
+│   └── processed/         # dữ liệu đã xử lý
+├── src/                   # mã nguồn chính
+│   ├── extract.py
+│   ├── transform.py
+│   ├── load.py
+│   ├── utils.py
+├── tests/                 # unit test
+├── config.py              # cấu hình
+├── requirements.txt
+├── dags/                  # Airflow DAGs (nếu dùng)
+└── main.py                # pipeline chính
 
 # ✅ Project CHUẨN của Data Engineer
 data_engineering_project/
