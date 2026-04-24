@@ -286,3 +286,56 @@ Build & chạy:
 docker build -t data_engineer_etl .
 docker run --network host data_engineer_etl
 </pre>
+
+# Project chuẩn DE:
+
+<pre>
+# 🔴 Project HIỆN TẠI (đơn giản)
+data_engineering_project/
+├── extract.py      # Đọc CSV
+├── transform.py    # Clean với Pandas
+├── load.py         # Insert vào Postgres
+├── main.py         # Chạy từ A->Z
+└── dags/           # Airflow DAG đơn giản
+
+# ✅ Project CHUẨN của Data Engineer
+data_engineering_project/
+├── orquestration/
+│   ├── dags/                  # Airflow DAGs
+│   ├── operators/             # Custom operators
+│   └── sensors/               # Kiểm tra data availability
+├── dbt/                       # DBT cho transformation
+│   ├── models/
+│   │   ├── staging/          # Clean data
+│   │   ├── marts/            # Kimball dimensional models
+│   │   └── metrics/          # Business metrics
+│   └── tests/                # Data tests
+├── quality/
+│   ├── great_expectations/   # Data validation
+│   ├── soda/                 # Data quality monitoring
+│   └── validation_rules.yml
+├── monitoring/
+│   ├── prometheus.yml        # Metrics collection
+│   ├── grafana/              # Dashboards
+│   └── alerts/               # Slack/Email alerts
+├── infrastructure/
+│   ├── terraform/            # IaC for cloud
+│   ├── kubernetes/           # K8s manifests
+│   └── docker-compose.yml
+├── streaming/                # Nếu có real-time
+│   ├── kafka_producer.py
+│   ├── spark_streaming.py
+│   └── kafka_consumer.py
+├── tests/
+│   ├── unit/                 # Unit tests
+│   ├── integration/          # Integration tests
+│   └── performance/          # Load tests
+├── docs/
+│   ├── data_dictionary.md    # Metadata
+│   ├── erd.png               # Entity relationship
+│   └── runbook.md           # Troubleshooting
+└── scripts/
+    ├── backfill.py           # Xử lý dữ liệu quá khứ
+    ├── migrate_schema.py     # Schema evolution
+    └── seed_data.py          # Sample data
+</pre>
