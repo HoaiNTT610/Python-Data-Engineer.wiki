@@ -39,6 +39,8 @@ pip freeze > requirements.txt
 => ghi danh sách tất cả các thư viện Python đã cài đặt trong môi trường hiện tại vào file
 </pre>
 
+# Bước 2: Tạo các file python
+
 src/extract.py
 <pre>
 import pandas as pd
@@ -139,7 +141,8 @@ Tạo file .env:
 DATABASE_URL=postgresql://postgres:123456@localhost:5432/sales_db
 </pre>
 
-Unit test: tests/test_transform.py
+# Bước 3: Unit test
+tests/test_transform.py
 <pre>
 import pytest
 import pandas as pd
@@ -157,9 +160,10 @@ def test_clean_sales_data():
     assert 'date' in cleaned.columns
     assert cleaned['revenue'].min() >= 0
     assert len(cleaned) == 1  # chỉ giữ dòng hợp lệ
-
-Chạy test: pytest tests/
 </pre>
+Chạy test: pytest tests/
+
+# Bước 4: File main Python
 
 main.py
 <pre>
@@ -190,17 +194,20 @@ if __name__ == "__main__":
 
 Chạy thử: python main.py
 
-Tự động hóa với cron
+# Bước 5: Tự động hóa
+
+## Tự động hóa với cron
+
 <pre>
 crontab -e
 # Thêm dòng: chạy mỗi ngày lúc 6h sáng
 0 6 * * * cd /path/to/project && /path/to/venv/bin/python main.py >> logs/etl.log 2>&1
 </pre>
 
-Tự động hóa với Apache Airflow
-<pre>
-Tạo dags/sales_etl_dag.py:
+## Tự động hóa với Apache Airflow
 
+Tạo dags/sales_etl_dag.py:
+<pre>
 from airflow import DAG
 from airflow.operators.python import PythonOperator
 from datetime import datetime, timedelta
@@ -229,15 +236,18 @@ etl_task = PythonOperator(
     python_callable=run_etl,
     dag=dag,
 )
-
+</pre>
 
 Chạy Airflow:
+<pre>
 airflow db init
 airflow webserver -p 8080
 airflow scheduler
 </pre>
 
-src/utils.py
+# Bước 6: Logging & Monitoring
+
+Tạo file ghi log: src/utils.py
 <pre>
 import logging
 
@@ -259,17 +269,20 @@ logger = setup_logger("etl")
 logger.info("Starting ETL process")
 </pre>
 
-Đóng gói với Docker 
-<pre>
+# Bước 7: Đóng gói với Docker
+
 dockerfile:
+<pre>
 FROM python:3.10-slim
 WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
 CMD ["python", "main.py"]
+</pre>
 
 Build & chạy:
+<pre>
 docker build -t data_engineer_etl .
 docker run --network host data_engineer_etl
 </pre>
