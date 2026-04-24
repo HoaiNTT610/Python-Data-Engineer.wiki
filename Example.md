@@ -38,3 +38,238 @@ pip install pandas sqlalchemy psycopg2-binary python-dotenv pytest
 pip freeze > requirements.txt
 => ghi danh sách tất cả các thư viện Python đã cài đặt trong môi trường hiện tại vào file
 </pre>
+
+src/extract.py
+<pre>
+import pandas as pd
+import os
+from config import RAW_DATA_PATH
+
+def extract_csv(file_path: str) -> pd.DataFrame:
+    """Đọc dữ liệu từ CSV"""
+    df = pd.read_csv(file_path)
+    print(f"✅ Extracted {len(df)} rows from {file_path}")
+    return df
+
+def extract_multiple(file_list: list) -> dict:
+    """Đọc nhiều file"""
+    data_dict = {}
+    for f in file_list:
+        name = os.path.basename(f).split('.')[0]
+        data_dict[name] = pd.read_csv(f)
+    return data_dict
+
+# Giả lập từ API
+def extract_from_api(url: str) -> pd.DataFrame:
+    import requests
+    response = requests.get(url)
+    return pd.DataFrame(response.json())
+</pre>
+
+src/transform.py
+<pre>
+import pandas as pd
+
+def clean_sales_data(df: pd.DataFrame) -> pd.DataFrame:
+    """Làm sạch dữ liệu bán hàng"""
+    # Xóa trùng lặp
+    df = df.drop_duplicates()
+    
+    # Xử lý missing values
+    df['revenue'] = df['revenue'].fillna(0)
+    df['date'] = pd.to_datetime(df['date'], errors='coerce')
+    
+    # Tạo cột mới
+    df['year_month'] = df['date'].dt.to_period('M')
+    
+    # Lọc outlier (revenue > 0)
+    df = df[df['revenue'] >= 0]
+    
+    print(f"✅ Transformed: {len(df)} rows remaining")
+    return df
+
+def aggregate_sales(df: pd.DataFrame) -> pd.DataFrame:
+    """Tổng hợp theo tháng"""
+    agg_df = df.groupby(['product_id', 'year_month']).agg({
+        'revenue': 'sum',
+        'quantity': 'sum'
+    }).reset_index()
+    return agg_df
+</pre>
+
+src/load.py
+<pre>
+from sqlalchemy import create_engine
+import pandas as pd
+from config import DATABASE_URL
+
+def load_to_postgres(df: pd.DataFrame, table_name: str, if_exists='replace'):
+    """Lưu DataFrame vào PostgreSQL"""
+    engine = create_engine(DATABASE_URL)
+    with engine.connect() as conn:
+        df.to_sql(table_name, conn, if_exists=if_exists, index=False)
+        print(f"✅ Loaded {len(df)} rows into {table_name}")
+
+def save_to_parquet(df: pd.DataFrame, path: str):
+    """Lưu dạng Parquet (hiệu suất cao)"""
+    df.to_parquet(path, index=False)
+    print(f"✅ Saved parquet to {path}")
+</pre>
+
+config.py
+<pre>
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
+# Đường dẫn
+RAW_DATA_PATH = "data/raw/"
+PROCESSED_DATA_PATH = "data/processed/"
+
+# Database
+DATABASE_URL = os.getenv("DATABASE_URL", "postgresql://user:pass@localhost:5432/sales_db")
+
+# API keys
+API_KEY = os.getenv("API_KEY")
+</pre>
+
+Tạo file .env:
+<pre>
+DATABASE_URL=postgresql://postgres:123456@localhost:5432/sales_db
+</pre>
+
+Unit test: tests/test_transform.py
+<pre>
+import pytest
+import pandas as pd
+from src.transform import clean_sales_data
+
+def test_clean_sales_data():
+    data = {
+        'date': ['2025-01-01', 'invalid', '2025-01-03'],
+        'revenue': [100, None, -50],
+        'product_id': [1,1,2]
+    }
+    df = pd.DataFrame(data)
+    cleaned = clean_sales_data(df)
+    
+    assert 'date' in cleaned.columns
+    assert cleaned['revenue'].min() >= 0
+    assert len(cleaned) == 1  # chỉ giữ dòng hợp lệ
+
+Chạy test: pytest tests/
+</pre>
+
+main.py
+<pre>
+from src.extract import extract_csv
+from src.transform import clean_sales_data, aggregate_sales
+from src.load import load_to_postgres, save_to_parquet
+from config import RAW_DATA_PATH, PROCESSED_DATA_PATH
+import os
+
+def run_etl():
+    # Extract
+    raw_df = extract_csv(os.path.join(RAW_DATA_PATH, "sales.csv"))
+    
+    # Transform
+    clean_df = clean_sales_data(raw_df)
+    agg_df = aggregate_sales(clean_df)
+    
+    # Load
+    load_to_postgres(clean_df, "sales_cleaned", if_exists='replace')
+    load_to_postgres(agg_df, "sales_monthly", if_exists='replace')
+    save_to_parquet(agg_df, os.path.join(PROCESSED_DATA_PATH, "monthly_sales.parquet"))
+    
+    print("🎉 ETL pipeline completed successfully!")
+
+if __name__ == "__main__":
+    run_etl()
+</pre>
+
+Chạy thử: python main.py
+
+Tự động hóa với cron
+<pre>
+crontab -e
+# Thêm dòng: chạy mỗi ngày lúc 6h sáng
+0 6 * * * cd /path/to/project && /path/to/venv/bin/python main.py >> logs/etl.log 2>&1
+</pre>
+
+Tự động hóa với Apache Airflow
+<pre>
+Tạo dags/sales_etl_dag.py:
+
+from airflow import DAG
+from airflow.operators.python import PythonOperator
+from datetime import datetime, timedelta
+import sys
+sys.path.append('/path/to/project')
+from main import run_etl
+
+default_args = {
+    'owner': 'data_engineer',
+    'depends_on_past': False,
+    'start_date': datetime(2025, 1, 1),
+    'retries': 1,
+    'retry_delay': timedelta(minutes=5),
+}
+
+dag = DAG(
+    'sales_etl_daily',
+    default_args=default_args,
+    description='ETL pipeline for sales data',
+    schedule_interval='0 6 * * *',  # 6 AM daily
+    catchup=False,
+)
+
+etl_task = PythonOperator(
+    task_id='run_etl_pipeline',
+    python_callable=run_etl,
+    dag=dag,
+)
+
+
+Chạy Airflow:
+airflow db init
+airflow webserver -p 8080
+airflow scheduler
+</pre>
+
+src/utils.py
+<pre>
+import logging
+
+def setup_logger(name: str, log_file: str = "etl.log"):
+    logger = logging.getLogger(name)
+    logger.setLevel(logging.INFO)
+    
+    fh = logging.FileHandler(log_file)
+    fh.setFormatter(logging.Formatter('%(asctime)s - %(levelname)s - %(message)s'))
+    logger.addHandler(fh)
+    
+    return logger
+</pre>
+
+Sử dụng trong main.py:
+<pre>
+from src.utils import setup_logger
+logger = setup_logger("etl")
+logger.info("Starting ETL process")
+</pre>
+
+Đóng gói với Docker 
+<pre>
+dockerfile:
+FROM python:3.10-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY . .
+CMD ["python", "main.py"]
+
+Build & chạy:
+docker build -t data_engineer_etl .
+docker run --network host data_engineer_etl
+</pre>
