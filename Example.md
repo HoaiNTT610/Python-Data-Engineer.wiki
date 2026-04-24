@@ -36,4 +36,5 @@ data_engineering_project/
 1.4 Cài thư viện
 pip install pandas sqlalchemy psycopg2-binary python-dotenv pytest
 pip freeze > requirements.txt
+=> ghi danh sách tất cả các thư viện Python đã cài đặt trong môi trường hiện tại vào file
 </pre>
