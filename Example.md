@@ -41,6 +41,8 @@ pip freeze > requirements.txt
 
 # Bước 2: Tạo các file python
 
+## Extract/Transform/load
+
 src/extract.py
 <pre>
 import pandas as pd
@@ -118,7 +120,7 @@ def save_to_parquet(df: pd.DataFrame, path: str):
     print(f"✅ Saved parquet to {path}")
 </pre>
 
-config.py
+## config.py
 <pre>
 import os
 from dotenv import load_dotenv
