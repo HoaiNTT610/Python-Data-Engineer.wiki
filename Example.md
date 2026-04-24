@@ -155,6 +155,15 @@ DATABASE_URL=postgresql://postgres:123456@localhost:5432/sales_db
 </pre>
 
 # Bước 3: Unit test
+
+<pre>
+Unit Test là việc kiểm tra các "đơn vị" logic nhỏ nhất của code một cách độc lập
+- một hàm xử lý dữ liệu
+- một câu lệnh SQL
+- hay một component trong pipeline ETL
+mục tiêu là đảm bảo từng mảnh ghép nhỏ nhất hoạt động đúng trước khi ghép chúng lại với nhau
+</pre>
+
 tests/test_transform.py
 <pre>
 import pytest
