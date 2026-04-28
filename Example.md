@@ -65,11 +65,12 @@ load_dotenv()
 # - đọc các cặp "khóa-giá trị" bên trong đó
 # - và nạp chúng vào biến môi trường của hệ thống (OS environment variables).
 
-# Đường dẫn
+# Đường dẫn thư mục
 RAW_DATA_PATH = "data/raw/"
 PROCESSED_DATA_PATH = "data/processed/"
 
-# Database
+# Cấu hình Database
+# Nếu không tìm thấy DATABASE_URL trong .env, nó sẽ dùng giá trị mặc định phía sau
 DATABASE_URL = os.getenv("DATABASE_URL", "postgresql://user:pass@localhost:5432/sales_db")
 
 # API keys
