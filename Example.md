@@ -78,7 +78,9 @@ API_KEY = os.getenv("API_KEY")
 
 Tạo file .env:
 <pre>
-DATABASE_URL=postgresql://postgres:123456@localhost:5432/sales_db
+DATABASE_URL=postgresql://admin:secret@localhost:5432/mydb
+API_KEY=abcd-1234-efgh
+DEBUG=True
 # Giải thích:
 # - Việc sử dụng file .env giúp tách biệt dữ liệu nhạy cảm (như mật khẩu Database, API Key) ra khỏi mã nguồn
 # - File .env (Lưu cục bộ, không đưa lên GitHub)
