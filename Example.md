@@ -59,6 +59,11 @@ import os
 from dotenv import load_dotenv
 
 load_dotenv()
+# Giải thích:
+# Hàm load_dotenv() đến từ thư viện python-dotenv.
+# Nó có nhiệm vụ tìm file có tên là .env trong thư mục dự án
+# - đọc các cặp "khóa-giá trị" bên trong đó
+# - và nạp chúng vào biến môi trường của hệ thống (OS environment variables).
 
 # Đường dẫn
 RAW_DATA_PATH = "data/raw/"
@@ -74,6 +79,9 @@ API_KEY = os.getenv("API_KEY")
 Tạo file .env:
 <pre>
 DATABASE_URL=postgresql://postgres:123456@localhost:5432/sales_db
+# Giải thích:
+# - Việc sử dụng file .env giúp tách biệt dữ liệu nhạy cảm (như mật khẩu Database, API Key) ra khỏi mã nguồn
+# - File .env (Lưu cục bộ, không đưa lên GitHub)
 </pre>
 
 ## Tạo file Extract/Transform/load
