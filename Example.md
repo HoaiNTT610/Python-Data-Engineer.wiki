@@ -8,6 +8,7 @@ cd data_engineering_project
 <pre>
 1.2 Tạo virtual environment
 python -m venv venv
+hoặc
 "C:\Program Files\Python314\python.exe" -m venv venv
 # Kích hoạt
 source venv/bin/activate      # Linux/Mac
