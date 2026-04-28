@@ -53,7 +53,30 @@ pip freeze > requirements.txt
 
 # Bước 2: Tạo các file python
 
-## Extract/Transform/load
+## Tạo file config.py
+<pre>
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
+# Đường dẫn
+RAW_DATA_PATH = "data/raw/"
+PROCESSED_DATA_PATH = "data/processed/"
+
+# Database
+DATABASE_URL = os.getenv("DATABASE_URL", "postgresql://user:pass@localhost:5432/sales_db")
+
+# API keys
+API_KEY = os.getenv("API_KEY")
+</pre>
+
+Tạo file .env:
+<pre>
+DATABASE_URL=postgresql://postgres:123456@localhost:5432/sales_db
+</pre>
+
+## Tạo file Extract/Transform/load
 
 src/extract.py
 <pre>
@@ -130,29 +153,6 @@ def save_to_parquet(df: pd.DataFrame, path: str):
     """Lưu dạng Parquet (hiệu suất cao)"""
     df.to_parquet(path, index=False)
     print(f"✅ Saved parquet to {path}")
-</pre>
-
-## config.py
-<pre>
-import os
-from dotenv import load_dotenv
-
-load_dotenv()
-
-# Đường dẫn
-RAW_DATA_PATH = "data/raw/"
-PROCESSED_DATA_PATH = "data/processed/"
-
-# Database
-DATABASE_URL = os.getenv("DATABASE_URL", "postgresql://user:pass@localhost:5432/sales_db")
-
-# API keys
-API_KEY = os.getenv("API_KEY")
-</pre>
-
-Tạo file .env:
-<pre>
-DATABASE_URL=postgresql://postgres:123456@localhost:5432/sales_db
 </pre>
 
 # Bước 3: Unit test
