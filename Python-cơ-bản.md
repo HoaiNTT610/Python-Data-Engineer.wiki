@@ -15,7 +15,9 @@ str(x): Chuyển mọi thứ thành chuỗi để nối chuỗi hoặc lưu tr�
 
 <pre>
 Trong các hệ thống dữ liệu lớn (Big Data), việc chọn đúng kiểu giữ liệu int32 hay int64...
-sẽ quyết định hệ thống của bạn chạy nhanh hay chậm, tốn ít hay nhiều tiền server.
+sẽ giúp tối ưu bộ nhớ:
+- quyết định hệ thống của bạn chạy nhanh hay chậm
+- tốn ít hay nhiều tiền server.
 </pre>
 
 # List, dict, set, tuple
