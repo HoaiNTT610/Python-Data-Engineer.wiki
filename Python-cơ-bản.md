@@ -901,6 +901,17 @@ safe_divide(10, 0)    # Error: Cannot divide by zero!
 safe_divide(10, 'a')  # Error: Please provide numbers only!
 </pre>
 
+<pre>
+Cách "bắt" tên lỗi khi chưa biết nó là gì
+try:
+    age = int(input("Nhập tuổi: "))
+    result = 100 / age
+except Exception as e:
+    # 'e' sẽ chứa thông tin về lỗi vừa xảy ra
+    print(f"Loại lỗi vừa xảy ra là: {type(e).__name__}")
+    print(f"Thông báo lỗi chi tiết: {e}")
+</pre>
+
 # Module và package
 
 # Datetime, timezone (xử lý log, event time)
