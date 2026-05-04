@@ -1,3 +1,14 @@
+# Ép kiểu
+<pre>
+int(x): Chuyển sang số nguyên.
+str(x): Chuyển mọi thứ thành chuỗi để nối chuỗi hoặc lưu trữ văn bản.
+</pre>
+
+<pre>
+Trong các hệ thống dữ liệu lớn (Big Data), việc chọn int32 hay int64...
+sẽ quyết định hệ thống của bạn chạy nhanh hay chậm, tốn ít hay nhiều tiền server.
+</pre>
+
 # List, dict, set, tuple
 <pre>
 my_list = [1, 2, 3, "apple", "banana"]
