@@ -28,3 +28,11 @@ if num >= 0:
     else:
         print("Số dương lẻ")
 </pre>
+
+# Kiểm tra chuỗi
+<pre>
+.strip() để loại bỏ khoảng trắng thừa.
+.isdigit(): Kiểm tra nếu toàn bộ là số.
+.isalnum():
++ Kiểm tra nếu là chữ và số (không chứa ký tự đặc biệt như @, #, $).
+</pre>
