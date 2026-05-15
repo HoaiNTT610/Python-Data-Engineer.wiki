@@ -36,3 +36,22 @@ if num >= 0:
 .isalnum():
 + Kiểm tra nếu là chữ và số (không chứa ký tự đặc biệt như @, #, $).
 </pre>
+
+# match - case
+<pre>
+if pt == '+':
+    ket_Qua = num1 + num2
+elif pt == '-':
+    ket_Qua = num1 - num2
+elif pt == 'x':
+    ket_Qua = num1 * num2
+elif pt == '/':
+    ket_Qua = num1 / num2
+</pre>
+<pre>
+match pt:
+    case '+': ket_Qua = num1 + num2
+    case '-': ket_Qua = num1 - num2
+    case 'x': ket_Qua = num1 * num2
+    case '/': ket_Qua = num1 / num2
+</pre>
