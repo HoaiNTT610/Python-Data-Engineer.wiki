@@ -18,6 +18,21 @@ IntelliSense (Gợi ý code):
 - Sử dụng các trình soạn thảo như VS Code hay PyCharm.
 - Khi gõ chuoi., nó sẽ tự động hiện ra một danh sách các hàm kèm giải thích.
 </pre>
+
+<pre>
+range(start, stop, step)
+range(stop):
+- Chạy từ 0 đến stop - 1.
+- range(3) -> 0, 1, 2
+range(start, stop):
+- Chạy từ start đến stop - 1.
+- range(2, 6) -> 2, 3, 4, 5
+range(start, stop, step):
+- Chạy từ start đến stop - 1, mỗi bước nhảy cách nhau step đơn vị.
+- range(1, 10, 2) -> 1, 3, 5, 7, 9 (Lấy số lẻ)
+- range(10, 0, -2) -> 10, 8, 6, 4, 2 (Đếm ngược, step âm)
+</pre>
+
 # pathlib
 <pre>
 from pathlib import Path
