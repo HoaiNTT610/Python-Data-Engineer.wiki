@@ -1,3 +1,23 @@
+# Nhóm function cơ bản
+<pre>
+Nhóm xử lý chuỗi: .upper(), .lower(), .split(), .join(), .strip().
+Nhóm xử lý danh sách (List): .append(), .pop(), .sort(), len().
+Nhóm chuyển đổi kiểu dữ liệu: int(), str(), list(), dict().
+Nhóm kiểm tra: any(), all(), isinstance().
+</pre>
+
+<pre>
+Công cụ hỗ trợ các function có thể sử dụng:
+Hàm dir():
+- Liệt kê tất cả các phương thức mà một đối tượng có thể sử dụng.
+- Ví dụ: dir(str) sẽ hiện ra (isupper, isdigit,...).
+Hàm help(): 
+- Xem giải thích chi tiết về cách dùng một hàm.
+- Ví dụ: help(print) sẽ cho biết tất cả các tham số của hàm print.
+IntelliSense (Gợi ý code):
+- Sử dụng các trình soạn thảo như VS Code hay PyCharm.
+- Khi gõ chuoi., nó sẽ tự động hiện ra một danh sách các hàm kèm giải thích.
+</pre>
 # pathlib
 <pre>
 from pathlib import Path
