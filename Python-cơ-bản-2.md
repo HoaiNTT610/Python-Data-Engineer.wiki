@@ -107,3 +107,25 @@ else:
 </pre>
 
 # List Comprehension
+<pre>
+Cách viết for truyền thống:
+
+raw_columns = [" First Name ", "Last_Name", "AGE ", " email_Address"]
+clean_columns = []
+for col in raw_columns:
+    clean_columns.append(col.strip().lower())
+</pre>
+
+<pre>
+clean_columns = [col.strip().lower() for col in raw_columns]
+# Output: ['first name', 'last_name', 'age', 'email_address']
+</pre>
+
+<pre>
+Filtering với if
+
+user_ids = [101, None, 103, "", 105, "None"]
+# Lọc bỏ None và chuỗi rỗng
+valid_ids = [uid for uid in user_ids if uid is not None and uid != ""]
+# Output: [101, 103, 105, 'None']
+</pre>
