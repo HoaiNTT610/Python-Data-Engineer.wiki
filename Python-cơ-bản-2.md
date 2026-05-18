@@ -105,3 +105,5 @@ if condition_1 and condition_2 and condition_3:
 else:
   print("Mật khẩu không hợp lệ")
 </pre>
+
+# List Comprehension
