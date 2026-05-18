@@ -1,4 +1,5 @@
 # Nhóm function cơ bản
+
 <pre>
 Nhóm xử lý chuỗi: .upper(), .lower(), .split(), .join(), .strip().
 Nhóm xử lý danh sách (List): .append(), .pop(), .sort(), len().
