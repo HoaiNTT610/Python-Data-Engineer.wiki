@@ -508,7 +508,18 @@ for batch in batch_processor(all_data, batch_size=10000):
 # Hàm lambda, map, filter, reduce
 
 ## Lambda
-<pre>
+<pre>so_input = input("Nhập tuổi:")
+
+try:
+  tuoi = int(so_input)
+
+  if tuoi <= 0:
+    print(f"Tuổi {tuoi} không hợp lệ")
+  else:
+    tuoi = tuoi + 30
+    print(f"Tuổi sau 30 năm là : {tuoi} ")
+except Exception as e:
+  print(f"Lỗi {e} - Loại {type(e).__name__}")
 Hàm "dùng một lần" không cần đặt tên
 
 # CÁCH CŨ: Phải định nghĩa hàm riêng (rườm rà)
@@ -874,42 +885,6 @@ print(user_map[2])  # {'id': 2, 'name': 'Bob', 'age': 25}
 numbers = [10, -5, 20, -15, 30, -25]
 sum_positive = reduce(lambda acc, x: acc + (x if x > 0 else 0), numbers, 0)
 print(sum_positive)  # 60
-</pre>
-
-# try/except
-<pre>
-Ví dụ cơ bản:
-# Ví dụ 1: Xử lý lỗi chia cho 0
-def safe_divide(a, b):
-    try:
-        result = a / b
-    except ZeroDivisionError:
-        print("Error: Cannot divide by zero!")
-        return None
-    except TypeError:
-        print("Error: Please provide numbers only!")
-        return None
-    else:
-        print(f"Result: {result}")
-        return result
-    finally:
-        print("Division operation completed")
-
-# Test
-safe_divide(10, 2)    # Result: 5.0, Division operation completed
-safe_divide(10, 0)    # Error: Cannot divide by zero!
-safe_divide(10, 'a')  # Error: Please provide numbers only!
-</pre>
-
-<pre>
-Cách "bắt" tên lỗi khi chưa biết nó là gì
-try:
-    age = int(input("Nhập tuổi: "))
-    result = 100 / age
-except Exception as e:
-    # 'e' sẽ chứa thông tin về lỗi vừa xảy ra
-    print(f"Loại lỗi vừa xảy ra là: {type(e).__name__}")
-    print(f"Thông báo lỗi chi tiết: {e}")
 </pre>
 
 # Module và package
