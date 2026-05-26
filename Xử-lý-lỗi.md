@@ -81,6 +81,7 @@ Code mẫu cho một Project:
 import logging
 from logging.handlers import RotatingFileHandler # Tối ưu quản lý dung lượng file log
 import pandas as pd # Giả định bạn đang dùng pandas cho dataframe
+import sys
 
 def get_logger(module_name: str) -> logging.Logger:
     logger = logging.getLogger(module_name)
