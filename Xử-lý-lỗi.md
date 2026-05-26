@@ -135,5 +135,5 @@ def transform_salary(df: pd.DataFrame) -> pd.DataFrame:
         
     except Exception as e:
         logger.exception("Lỗi không xác định xảy ra trong quá trình tính toán lương:")
-        raise e
+        sys.exit(1)
 </pre>
