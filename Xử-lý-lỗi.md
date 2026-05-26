@@ -67,38 +67,73 @@ extract_data()
 Code mẫu cho một Project:
 
 import logging
-def get_logger(module_name):
-    # 1. Tạo hoặc lấy ra logger
-    logger = logging.getLogger(module_name)
-    logger.setLevel(logging.DEBUG) # Bắt tất cả các log từ mức DEBUG
+from logging.handlers import RotatingFileHandler # Tối ưu quản lý dung lượng file log
+import pandas as pd # Giả định bạn đang dùng pandas cho dataframe
 
-    # Tránh log bị lặp lại nếu hàm này bị gọi nhiều lần
+def get_logger(module_name: str) -> logging.Logger:
+    """
+    Hàm khởi tạo và cấu hình Logger chuẩn cho Data Pipeline.
+    Ghi log chi tiết (DEBUG) ra file xoay vòng và log tổng quan (INFO) ra Console.
+    """
+    logger = logging.getLogger(module_name)
+    logger.setLevel(logging.DEBUG)  # Luôn để mức sàn của Logger là thấp nhất (DEBUG) để không chặn dữ liệu đầu vào
+
+    # Kiểm tra tránh add trùng handler khi module được import nhiều lần
     if not logger.handlers:
-        # 2. Tạo Formatter
+        # Định dạng chuẩn: Thời gian - Tên Module - Cấp độ - Nội dung log
         formatter = logging.Formatter('%(asctime)s - %(name)s - %(levelname)s - %(message)s')
 
-        # 3. Tạo Console Handler (để nhìn thấy trên Airflow logs / Terminal)
+        # 1. Cấu hình CONSOLE HANDLER (Theo dõi realtime trên Airflow / Terminal)
         console_handler = logging.StreamHandler()
-        console_handler.setLevel(logging.INFO) # Console chỉ hiện từ mức INFO
+        console_handler.setLevel(logging.INFO)  # Chỉ hiện các log từ INFO trở lên cho sạch màn hình
         console_handler.setFormatter(formatter)
 
-        # 4. Tạo File Handler (để lưu lại vết lỗi chi tiết)
-        file_handler = logging.FileHandler("etl_errors.log")
-        file_handler.setLevel(logging.ERROR) # File này chỉ lưu các lỗi từ ERROR trở lên
+        # 2. Cấu hình FILE HANDLER (Lưu vết chi tiết để debug khi có sự cố)
+        # Tự động cắt file khi đạt 5MB, tối đa lưu 3 file cũ, hỗ trợ tiếng Việt (utf-8)
+        file_handler = RotatingFileHandler(
+            filename="etl_pipeline_debug.log", 
+            maxBytes=5 * 1024 * 1024, 
+            backupCount=3,
+            encoding="utf-8"
+        )
+        file_handler.setLevel(logging.DEBUG)  # Giữ lại DEBUG ở file để vào form tra cứu khi lỗi ngầm
         file_handler.setFormatter(formatter)
 
-        # 5. Add các handler vào logger
+        # Add các bộ xử lý vào hệ thống
         logger.addHandler(console_handler)
         logger.addHandler(file_handler)
         
     return logger
 
+# Khởi tạo logger cho module hiện tại
 logger = get_logger(__name__)
 
-def transform_salary(df):
-    logger.info("Đang tính toán lương net...")
+
+def transform_salary(df: pd.DataFrame) -> pd.DataFrame:
+    """
+    Hàm biến đổi dữ liệu mẫu
+    """
+    logger.info("Bắt đầu tiến trình biến đổi dữ liệu (Transform)...")
+    logger.debug(f"Kích thước dataframe đầu vào: {df.shape}") # Sẽ ghi vào file, không hiện trên Console
+
+    # Kiểm tra chất lượng dữ liệu (Data Quality Check)
     if 'salary' not in df.columns:
-        logger.error("Dữ liệu đầu vào thiếu cột 'salary'!")
-        return None
-    # Xử lý logic...
+        # Log mức ERROR ra cả Console lẫn File kèm theo thông tin bối cảnh
+        logger.error(f"Data Quality Fail: Dữ liệu thiếu cột bắt buộc 'salary'. Các cột hiện tại: {list(df.columns)}")
+        
+        # Chủ động dừng pipeline và ném ra Exception rõ ràng
+        raise KeyError("Pipeline Halt: Thiếu cột 'salary' trong dataframe dữ liệu thô.")
+        
+    try:
+        logger.info("Đang tính toán lương net thực tế...")
+        # Giả lập một phép toán có thể lỗi (ví dụ ép kiểu dữ liệu)
+        df['salary_net'] = df['salary'].astype(float) * 0.9
+        
+        logger.info("Biến đổi dữ liệu thành công.")
+        return df
+        
+    except Exception as e:
+        # logger.exception sẽ tự động in kèm theo toàn bộ Traceback lỗi (lỗi ở dòng nào, tại sao)
+        logger.exception("Lỗi không xác định xảy ra trong quá trình tính toán lương:")
+        raise e
 </pre>
