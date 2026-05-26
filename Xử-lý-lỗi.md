@@ -35,3 +35,17 @@ except Exception as e:
 </pre>
 
 # logging
+<pre>
+Một dòng log chuẩn (Structured Log) thường phải chứa các thông tin sau:
+- Timestamp (Thời gian):
++ Lỗi xảy ra vào ngày nào, mấy giờ, chính xác đến từng mili giây
+- Log Level (Cấp độ):
++ Để biết đây là thông tin thường hay lỗi khẩn cấp.
+- Module/File Name:
++ Lỗi xảy ra ở file code nào, hàm nào, dòng số mấy.
+- Message (Thông điệp):
++ Mô tả ngắn gọn nhưng chi tiết về sự kiện.
+
+Ví dụ một dòng log chuẩn:
+2026-05-26 14:30:15,124 - ERROR - [db_connector.py:42] - Failed to connect to MySQL database at 192.168.1.5
+</pre>
