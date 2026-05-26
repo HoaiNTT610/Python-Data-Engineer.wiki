@@ -119,7 +119,7 @@ def transform_salary(df: pd.DataFrame) -> pd.DataFrame:
     # Kiểm tra chất lượng dữ liệu (Data Quality Check)
     if 'salary' not in df.columns:
         # Log mức ERROR ra cả Console lẫn File kèm theo thông tin bối cảnh
-        logger.error(f"Data Quality Fail: Dữ liệu thiếu cột bắt buộc 'salary'. Các cột hiện tại: {list(df.columns)}")
+        logger.error(f"Dữ liệu thiếu cột bắt buộc 'salary'. Các cột hiện tại: {list(df.columns)}")
         
         # Chủ động dừng pipeline và ném ra Exception rõ ràng
         raise KeyError("Pipeline Halt: Thiếu cột 'salary' trong dataframe dữ liệu thô.")
