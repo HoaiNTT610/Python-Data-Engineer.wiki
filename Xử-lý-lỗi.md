@@ -36,6 +36,18 @@ except Exception as e:
 
 # logging
 <pre>
+Cấp độ log
+logger.debug(...)   [10]
+      -> logger.info(...)    [20]
+            -> logger.warning(...) [30]
+                  -> logger.error(...)   [40]
+                        -> logger.critical(...)[50]
+
+Ví dụ cấu hình cho hệ thống với mức logger.setLevel(logging.WARNING)
+- logger.debug(...) và logger.info(...) sẽ bị bỏ qua (ẩn đi)
+- logger.warning(...), logger.error(...) và logger.critical(...) sẽ hiển thị
+</pre>
+<pre>
 Cấu hình Logging cơ bản (Basic Configuration):
 
 import logging
