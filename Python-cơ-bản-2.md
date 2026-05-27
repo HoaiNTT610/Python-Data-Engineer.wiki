@@ -54,39 +54,6 @@ if Path_Handling.lower().endswith(".csv"):
 + Kiểm tra nếu là chữ và số (không chứa ký tự đặc biệt như @, #, $).
 </pre>
 
-# match - case
-<pre>
-if pt == '+':
-    ket_Qua = num1 + num2
-elif pt == '-':
-    ket_Qua = num1 - num2
-elif pt == 'x':
-    ket_Qua = num1 * num2
-elif pt == '/':
-    ket_Qua = num1 / num2
-</pre>
-<pre>
-match pt:
-    case '+': ket_Qua = num1 + num2
-    case '-': ket_Qua = num1 - num2
-    case 'x': ket_Qua = num1 * num2
-    case '/': ket_Qua = num1 / num2
-</pre>
-
-# Code mẫu:
-<pre>
-pass_word = input("Nhập mật khẩu: ")
-
-condition_1 = len(pass_word) > 8
-condition_2 = any(char.isdigit() for char in pass_word)
-condition_3 = any(char.isupper() for char in pass_word)
-
-if condition_1 and condition_2 and condition_3:
-  print("Mật khẩu hợp lệ")
-else:
-  print("Mật khẩu không hợp lệ")
-</pre>
-
 # List Comprehension
 <pre>
 Cách viết for truyền thống:
