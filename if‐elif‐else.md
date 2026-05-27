@@ -38,8 +38,8 @@ match pt:
     case '/': ket_Qua = num1 / num2
 </pre>
 
-# Code mẫu:
 <pre>
+Code mẫu:
 pass_word = input("Nhập mật khẩu: ")
 
 condition_1 = len(pass_word) > 8
