@@ -10,7 +10,7 @@ my_dict = {
 }
 </pre>
 
-## Độ phức tạp (Big O)
+# Độ phức tạp (Big O)
 
 <pre>
 Độ phức tạp thuật toán (Big O) là gì?
@@ -150,35 +150,6 @@ set.remove(x)
 <pre>
 Hình dung: Dict như set nhưng mỗi ngăn chứa cặp (key, value)
 </pre>
-
-## Thực hành
-<pre>
-# Tự hỏi: "Có cần dò từ đầu đến cuối không?"
-
-# 1.
-my_list = [1, 2, 3, 4, 5]
-x = my_list[3]  
-# Hỏi: Có cần dò không? → KHÔNG, biết số 3 → O(1)
-
-# 2.
-if 99 in my_list:
-# Hỏi: Có cần dò không? → CÓ, không biết 99 ở đâu → O(n)
-
-# 3.
-my_dict = {"a": 1, "b": 2}
-value = my_dict["c"]
-# Hỏi: Có cần dò không? → KHÔNG, tính hash "c" đến đúng ngăn → O(1)
-
-# 4.
-my_list.insert(0, 99)
-# Hỏi: Phải làm gì? → Chèn đầu, phải dời hết sang phải → O(n)
-
-# 5.
-my_set = {1, 2, 3}
-if 2 in my_set:
-# Hỏi: Có cần dò không? → KHÔNG, hash 2 đến đúng ngăn → O(1)
-</pre>
-
 
 # List/dict comprehension, generator
 
