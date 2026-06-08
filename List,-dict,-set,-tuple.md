@@ -11,7 +11,6 @@ my_dict = {
 </pre>
 
 # Độ phức tạp (Big O)
-
 <pre>
 Độ phức tạp thuật toán (Big O) là gì?
 Big O mô tả số bước xử lý tăng thế nào khi dữ liệu đầu vào (n) lớn dần.
@@ -19,7 +18,7 @@ Big O mô tả số bước xử lý tăng thế nào khi dữ liệu đầu và
 - O(n) = Thời gian tăng tuyến tính, tỷ lệ thuận với kích thước dữ liệu
 </pre>
 
-**List**
+## List
 <pre>
 Hình dung: List như một dãy ô nhớ liên tiếp, mỗi ô có số thứ tự (index)
 [10] [20] [30] [40] [50] ...
@@ -115,12 +114,12 @@ x in lst
 → Tệ nhất phải duyệt hết → O(n)
 </pre>
 
-**Tuple**
+## Tuple
 <pre>
 Tuple giống hệt list về truy cập, chỉ khác là không thể sửa.
 </pre>
 
-**Set**
+## Set
 <pre>
 Hình dung: Set như một tủ đồ thông minh, mỗi vật có mã hash, cất vào ngăn theo mã đó.
 Cách hoạt động:
@@ -146,14 +145,14 @@ set.remove(x)
 → 1 bước → O(1)
 </pre>
 
-**Dict**
+## Dict
 <pre>
 Hình dung: Dict như set nhưng mỗi ngăn chứa cặp (key, value)
 </pre>
 
 # List/dict comprehension, generator
 
-**List comprehension**
+## List comprehension
 <pre>
 Cú pháp: [x*2 for x in data]
 -> Tạo list mới từ list cũ
@@ -210,7 +209,7 @@ cleaned = [
 print(cleaned)  # [100, 0, 200, 0, 0, 0, 150]
 </pre>
 
-**Dict comprehension**
+## Dict comprehension
 <pre>
 Cú pháp: {x: x*2 for x in data}
 -> Tạo dict từ list
@@ -284,7 +283,7 @@ user_map = {user['id']: user['name'] for user in api_response['users']}
 print(user_map)  # {1: 'Alice', 2: 'Bob', 3: 'Charlie'}
 </pre>
 
-**Generator**
+## Generator
 <pre>
 Cú pháp: (x*2 for x in data)
 -> Xử lý dữ liệu lớn không vừa RAM
