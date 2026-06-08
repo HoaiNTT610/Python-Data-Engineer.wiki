@@ -185,7 +185,7 @@ updated_users = list(map(lambda u: {**u, 'age': u['age'] + 1}, users))
 print(updated_users)
 </pre>
 
-## Filter
+# Filter
 <pre>
 Cú pháp:
 # filter(function, iterable) -> trả về iterator với phần tử function trả về True
