@@ -51,3 +51,10 @@ df.to_parquet('output.parquet', compression='snappy')
 # ĐÚNG ✅
 df = pd.json_normalize(nested_json, sep='_')
 </pre>
+
+# Xử lý file CSV (đọc cột cụ thể)
+with open('data.csv', 'r') as f:
+    lines = f.readlines()
+    # Lấy cột đầu tiên của mỗi dòng
+    first_column = [line.split(',')[0] for line in lines if line.strip()]
+</pre>
