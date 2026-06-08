@@ -52,7 +52,8 @@ df.to_parquet('output.parquet', compression='snappy')
 df = pd.json_normalize(nested_json, sep='_')
 </pre>
 
-# Xử lý file CSV (đọc cột cụ thể)
+<pre>
+File CSV - đọc cột cụ thể:
 with open('data.csv', 'r') as f:
     lines = f.readlines()
     # Lấy cột đầu tiên của mỗi dòng
